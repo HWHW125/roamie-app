@@ -1,0 +1,142 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    color: #173d35;
+    background: #dff2ef;
+    font-synthesis: none;
+    text-rendering: optimizeLegibility;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  * {
+    box-sizing: border-box;
+  }
+
+  html,
+  body,
+  #root {
+    min-height: 100%;
+  }
+
+  body {
+    margin: 0;
+    min-width: 320px;
+    font-family: "Plus Jakarta Sans", Inter, ui-sans-serif, system-ui;
+  }
+
+  html.roamie-larger-text {
+    font-size: 106.25%;
+  }
+
+  html.roamie-reduced-motion *,
+  html.roamie-reduced-motion *::before,
+  html.roamie-reduced-motion *::after {
+    scroll-behavior: auto !important;
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+
+  html.roamie-reduced-motion .action-lift:hover,
+  html.roamie-reduced-motion .action-lift:active {
+    transform: none !important;
+  }
+
+  button,
+  input,
+  textarea {
+    font: inherit;
+  }
+
+  button {
+    -webkit-tap-highlight-color: transparent;
+  }
+}
+
+@layer utilities {
+  .no-scrollbar::-webkit-scrollbar {
+    display: none;
+  }
+
+  .no-scrollbar {
+    -ms-overflow-style: none;
+    scrollbar-width: none;
+  }
+
+  .moment-strip {
+    cursor: grab;
+    overscroll-behavior-inline: contain;
+    scroll-behavior: smooth;
+    scroll-padding-inline: 1rem;
+    scroll-snap-type: x proximity;
+    touch-action: pan-x;
+    -webkit-overflow-scrolling: touch;
+  }
+
+  .moment-strip:active {
+    cursor: grabbing;
+  }
+
+  .soft-bg {
+    background:
+      radial-gradient(circle at 18% 12%, rgba(255, 232, 163, 0.7), transparent 26%),
+      radial-gradient(circle at 86% 8%, rgba(169, 215, 232, 0.72), transparent 27%),
+      linear-gradient(180deg, #ddf3f2 0%, #fff7e8 100%);
+  }
+
+  .route-path {
+    stroke-dasharray: 720;
+    stroke-dashoffset: 0;
+  }
+
+  .route-path.is-replaying {
+    animation: draw-route 2.4s ease-in-out both;
+  }
+
+  .action-lift {
+    transform: translateY(0) scale(1);
+    transition:
+      transform 220ms ease,
+      box-shadow 220ms ease,
+      background-color 220ms ease;
+    will-change: transform;
+  }
+
+  @media (hover: hover) and (pointer: fine) {
+    .action-lift:not(:disabled):hover {
+      transform: translateY(-2px) scale(1.025);
+    }
+  }
+
+  .action-lift:not(:disabled):active {
+    transform: translateY(0) scale(0.96);
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .action-lift {
+      transition: none;
+    }
+
+    .action-lift:not(:disabled):hover {
+      transform: none;
+    }
+
+    .action-lift:not(:disabled):active {
+      transform: none;
+    }
+  }
+
+  @keyframes draw-route {
+    from {
+      stroke-dashoffset: 720;
+    }
+
+    to {
+      stroke-dashoffset: 0;
+    }
+  }
+}
